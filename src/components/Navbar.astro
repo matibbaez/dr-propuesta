@@ -1,0 +1,99 @@
+---
+// NavbarDR.astro - Ramiro Díaz
+---
+<header class="fixed top-0 left-0 z-50 w-full bg-[#252A40]/95 backdrop-blur-md border-b border-white/10 shadow-2xl transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex h-20 items-center justify-between">
+      
+      <a href="#inicio" class="group flex items-center gap-3">
+        <div class="relative w-10 h-10 bg-yellow-600 rounded-lg flex items-center justify-center text-slate-900 font-bold font-serif text-xl shadow-lg shadow-yellow-600/20 group-hover:scale-105 transition-transform duration-300">
+            DR
+            <div class="absolute inset-0 border border-white/20 rounded-lg"></div>
+        </div>
+        <div class="flex flex-col">
+            <span class="text-white font-serif font-bold text-lg leading-none tracking-wide group-hover:text-yellow-500 transition-colors">Ramiro Díaz</span>
+            <span class="text-yellow-600 text-[10px] font-semibold tracking-[0.2em] uppercase">Abogado</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-yellow-500 transition-colors">Inicio</a>
+        <a href="#servicios" class="text-sm font-medium text-slate-300 hover:text-yellow-500 transition-colors">Áreas de Práctica</a>
+        <a href="#sobre-mi" class="text-sm font-medium text-slate-300 hover:text-yellow-500 transition-colors">Sobre Mí</a>
+        
+        <a href="#contacto" class="relative group px-6 py-2.5 bg-yellow-600 text-white text-sm font-bold rounded-lg overflow-hidden transition-all hover:bg-yellow-500 shadow-lg shadow-yellow-600/20">
+            <span class="relative z-10">Agendar Cita</span>
+            <div class="absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-shimmer"></div>
+        </a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="mobile-menu-btn" type="button" class="group relative w-12 h-12 focus:outline-none" aria-label="Abrir menú" aria-expanded="false">
+            <div class="absolute left-1/2 top-1/2 w-6 h-5 -translate-x-1/2 -translate-y-1/2">
+                <span class="hamburger-line absolute top-0 left-0 w-full h-0.5 bg-yellow-500 rounded-full transition-all duration-300 ease-in-out origin-center"></span>
+                <span class="hamburger-line absolute top-1/2 -translate-y-1/2 left-0 w-full h-0.5 bg-yellow-500 rounded-full transition-all duration-300 ease-in-out"></span>
+                <span class="hamburger-line absolute bottom-0 left-0 w-full h-0.5 bg-yellow-500 rounded-full transition-all duration-300 ease-in-out origin-center"></span>
+            </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="md:hidden absolute top-20 left-0 w-full bg-slate-900 border-b border-slate-800 shadow-2xl overflow-hidden max-h-0 transition-all duration-300 ease-in-out">
+    <div class="px-6 pb-8 pt-4 space-y-4">
+      <a href="#inicio" class="block text-base font-medium text-slate-300 hover:text-yellow-500 border-b border-slate-800 pb-2">Inicio</a>
+      <a href="#servicios" class="block text-base font-medium text-slate-300 hover:text-yellow-500 border-b border-slate-800 pb-2">Áreas de Práctica</a>
+      <a href="#sobre-mi" class="block text-base font-medium text-slate-300 hover:text-yellow-500 border-b border-slate-800 pb-2">Sobre Mí</a>
+      <a href="#contacto" class="block text-center mt-6 w-full py-3 bg-yellow-600 text-white font-bold rounded-lg hover:bg-yellow-500 transition-colors">
+          Agendar Cita Ahora
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Animación Shimmer para el botón */
+  @keyframes shimmer {
+    100% { left: 100%; }
+  }
+  .animate-shimmer {
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Animación Cruz Hamburguesa */
+  :global(.menu-active) .hamburger-line:nth-child(1) { top: 50% !important; transform: translateY(-50%) rotate(45deg); }
+  :global(.menu-active) .hamburger-line:nth-child(2) { opacity: 0; transform: scale(0); }
+  :global(.menu-active) .hamburger-line:nth-child(3) { bottom: auto !important; top: 50% !important; transform: translateY(-50%) rotate(-45deg); }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const content = menu?.querySelector('div');
+
+      if (btn && menu && content) {
+          btn.addEventListener('click', () => {
+              const isOpen = btn.getAttribute('aria-expanded') === 'true';
+              if (isOpen) {
+                  menu.style.maxHeight = '0';
+                  btn.setAttribute('aria-expanded', 'false');
+                  btn.classList.remove('menu-active');
+              } else {
+                  menu.style.maxHeight = content.scrollHeight + 'px';
+                  btn.setAttribute('aria-expanded', 'true');
+                  btn.classList.add('menu-active');
+              }
+          });
+
+          menu.querySelectorAll('a').forEach(link => {
+              link.addEventListener('click', () => {
+                  menu.style.maxHeight = '0';
+                  btn.classList.remove('menu-active');
+                  btn.setAttribute('aria-expanded', 'false');
+              });
+          });
+      }
+  });
+</script>
